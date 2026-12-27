@@ -1,0 +1,6 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+Cleaned_Data/clean_orders.csv
+.DS_Store
+Thumbs.db

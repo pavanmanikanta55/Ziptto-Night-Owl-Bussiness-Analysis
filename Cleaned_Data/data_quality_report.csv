@@ -1,0 +1,7 @@
+issue,rows_affected,fix
+"UTC timestamps (raw, legacy_pos)",102224,"Converted UTC -> IST (+05:30); flipped 10,206 rows INTO & 7,504 OUT of night"
+City spelling variants (raw),102359,Standardized 13 spellings (BLR/Bangalore/Bombay/Gurgaon/Hyd/etc.) to 4 cities
+Duplicate order rows (order_id),3702,Kept 1 row per order_id after checking 0 post-standardization conflicts
+Test orders (after de-dup),900,"Excluded is_test = True (917 raw, 900 after de-dup: 870 delivered, 30 cancelled)"
+Refund rows (after de-dup),10005,Negative GMV rows with '-R' suffix joined back to delivered parent order_id
+Cancelled orders,8661,Excluded from delivered-order KPIs & unit economics

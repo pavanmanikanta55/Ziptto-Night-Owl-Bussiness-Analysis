@@ -1,0 +1,5 @@
+stage,rows
+Raw orders.csv,340249
+After de-duplication,336547
+After test-order removal,335647
+After refund attachment & cancel removal,316981
