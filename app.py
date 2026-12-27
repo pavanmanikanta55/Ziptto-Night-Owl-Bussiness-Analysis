@@ -19,13 +19,22 @@ st.markdown(
     """
     <style>
       .stMetric {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-top: 3px solid #2563EB;
         border-radius: 10px;
-        padding: 12px 14px;
+        padding: 10px 12px;
       }
-      div[data-testid="stMetricValue"] { font-size: 1.45rem; font-weight: 700; color: #0F172A; }
-      div[data-testid="stMetricLabel"] { font-size: 0.80rem; color: #475569; font-weight: 600; }
+      div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] > div {
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+      }
+      div[data-testid="stMetricLabel"], div[data-testid="stMetricLabel"] p, div[data-testid="stMetricLabel"] label {
+        font-size: 0.78rem !important;
+        color: #334155 !important;
+        font-weight: 700 !important;
+      }
       .callout-box {
         background: #EFF6FF;
         border-left: 4px solid #2563EB;
@@ -56,15 +65,16 @@ def load_data():
     df = pd.read_csv(CLEAN_DIR / "dashboard_orders.csv.gz", compression="gzip")
     stores = pd.read_csv(CLEAN_DIR / "stores.csv")
     exp = pd.read_csv(CLEAN_DIR / "experiment_assignment.csv")
+    cust = pd.read_csv(BASE_DIR / "Datasets" / "customers.csv")
     dq = pd.read_csv(CLEAN_DIR / "data_quality_report.csv")
     rc = pd.read_csv(CLEAN_DIR / "row_counts.csv")
     ans = pd.read_csv(CLEAN_DIR / "answers_12_questions.csv")
     with open(CLEAN_DIR / "cost_sheet.json", "r", encoding="utf-8") as f:
         cost_sheet = json.load(f)
-    return df, stores, exp, dq, rc, ans, cost_sheet
+    return df, stores, exp, cust, dq, rc, ans, cost_sheet
 
 
-df_all, stores_df, exp_df, dq_df, rc_df, ans_df, cost_sheet = load_data()
+df_all, stores_df, exp_df, cust_df, dq_df, rc_df, ans_df, cost_sheet = load_data()
 STORE_COST_PER_NIGHT = float(cost_sheet["night_store_cost_per_store_per_night_inr"])
 
 # ---------------- SIDEBAR FILTERS ----------------
@@ -186,7 +196,7 @@ with t1:
         wk_agg["Period"] = wk_agg["is_night"].map({1: "Night (00–04 IST)", 0: "Day (04–24 IST)"})
         fig_wk = px.bar(
             wk_agg, x="week_start", y="orders", color="Period", barmode="stack",
-            color_discrete_map={"Night (00–04 IST)": "#0F172A", "Day (04–24 IST)": "#2563EB"},
+            color_discrete_map={"Night (00–04 IST)": "#F59E0B", "Day (04–24 IST)": "#2563EB"},
             labels={"week_start": "Week Starting", "orders": "Delivered Orders"},
         )
         fig_wk.update_layout(height=360, legend_title="", margin=dict(t=15, b=10, l=10, r=10))
@@ -276,8 +286,8 @@ with t2:
         tot_sim_cm = 0.0
         for city, k_st in st_choice.items():
             sub_ct = df_all[(df_all["since_launch"] == 1) & (df_all["is_night"] == 1) & (df_all["city"] == city) & (df_all["experiment_group"] == "control")]
-            # scale control group to full city user base (~2x)
-            city_exp = exp_df[exp_df["customer_id"].isin(df_all[df_all["city"] == city]["customer_id"].unique())]
+            # scale control group to full city assigned user base (matches CFO memo exactly)
+            city_exp = exp_df[exp_df["customer_id"].isin(cust_df[cust_df["city"] == city]["customer_id"])]
             ctrl_share = (city_exp["experiment_group"] == "control").mean() if len(city_exp) > 0 else 0.5
             est_orders = (len(sub_ct) / ctrl_share) if k_st > 0 else 0.0
             est_var_cm = sub_ct["var_cm"].mean() * est_orders if k_st > 0 else 0.0
@@ -336,7 +346,14 @@ with t3:
     fig_nov.update_layout(height=390, yaxis_title="Night Orders/User Lift (%)", margin=dict(t=20, b=10))
     st.plotly_chart(fig_nov, use_container_width=True)
 
-    st.dataframe(wdf.style.format({"Free Del Orders/User": "{:.5f}", "Control Orders/User": "{:.5f}", "Lift %": "{:+.2f}%", "CI Low": "{:+.2f}%", "CI High": "{:+.2f}%", "p-value": "{:.4f}"}), use_container_width=True, hide_index=True)
+    wdf_disp = wdf.copy()
+    wdf_disp["Free Del Orders/User"] = wdf_disp["Free Del Orders/User"].map(lambda x: f"{x:.5f}")
+    wdf_disp["Control Orders/User"] = wdf_disp["Control Orders/User"].map(lambda x: f"{x:.5f}")
+    wdf_disp["Lift %"] = wdf_disp["Lift %"].map(lambda x: f"{x:+.2f}%")
+    wdf_disp["CI Low"] = wdf_disp["CI Low"].map(lambda x: f"{x:+.2f}%")
+    wdf_disp["CI High"] = wdf_disp["CI High"].map(lambda x: f"{x:+.2f}%")
+    wdf_disp["p-value"] = wdf_disp["p-value"].map(lambda x: "<0.0001" if x < 0.0001 else f"{x:.4f}")
+    st.dataframe(wdf_disp, use_container_width=True, hide_index=True)
 
 # === TAB 4 ===
 with t4:
@@ -374,10 +391,7 @@ with t5:
         st.session_state.chat_history = [
             {"role": "assistant", "content": "Hi! Ask me about **margin**, **worst city**, **best city**, **AOV**, **on-time %**, **repeat rate**, **refund rate**, **experiment / novelty**, **halo**, **forecast**, or **break-even**!"}
         ]
-    for msg in st.session_state.chat_history:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
+    chat_box = st.container()
     user_q = st.chat_input("e.g., Which city loses the most per night order?")
     if user_q:
         st.session_state.chat_history.append({"role": "user", "content": user_q})
@@ -413,5 +427,7 @@ with t5:
                 "Try asking about *worst city*, *novelty effect*, *break-even*, *refund rate*, *forecast*, or *daytime halo*."
             )
         st.session_state.chat_history.append({"role": "assistant", "content": reply})
-        with st.chat_message("assistant"):
-            st.markdown(reply)
+    with chat_box:
+        for msg in st.session_state.chat_history:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])

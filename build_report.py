@@ -232,7 +232,7 @@ html = r"""<!DOCTYPE html>
 <table>
   <tr><th style="width:28%">Deliverable</th><th>Location / Details</th></tr>
   <tr><td><strong>GitHub Repository (Public)</strong></td><td><a href="https://github.com/pavanmanikanta55/Ziptto-Night-Owl-Bussiness-Analysis">https://github.com/pavanmanikanta55/Ziptto-Night-Owl-Bussiness-Analysis</a></td></tr>
-  <tr><td><strong>Live Interactive Dashboard</strong></td><td>Streamlit Cloud app (<code>app.py</code>) — M5 filters + scenario simulator + Ask-the-Data chat (deployed from repo; see README)</td></tr>
+  <tr><td><strong>Live Interactive Dashboard</strong></td><td><a href="https://ziptto-night-owl-bussiness-analysis-esdkpwmdcwwmonmuotfpvz.streamlit.app/">https://ziptto-night-owl-bussiness-analysis-esdkpwmdcwwmonmuotfpvz.streamlit.app/</a> (Streamlit Cloud, <code>app.py</code>)</td></tr>
   <tr><td><strong>Power BI Workbook</strong></td><td><code>Dashboard/Ziptto dashboard analysis.pbix</code> (connected to SQL Server <code>.\SQLEXPRESS / ZipptoDB</code> via SSMS)</td></tr>
   <tr><td><strong>SQL Queries (T-SQL)</strong></td><td><code>QueriesFolder/Zippto_Queries.sql</code> (reusable view + Q1–Q12 + store-night <code>CROSS JOIN</code> + novelty check)</td></tr>
   <tr><td><strong>Jupyter Notebook</strong></td><td><code>Untitled.ipynb</code> (data audit, cleaning pipeline, assertions, SQL Server ETL load via <code>pyodbc</code>/<code>SQLAlchemy</code>)</td></tr>
@@ -304,18 +304,18 @@ html = r"""<!DOCTYPE html>
   </tr>
   <tr>
     <td>Step 1: End Free Delivery (keep all 16 stores)</td>
-    <td class="num">16</td><td class="num">₹25.00</td><td class="num">27,300*</td>
+    <td class="num">16</td><td class="num">₹25.00</td><td class="num">27,309*</td>
     <td class="num neg">−₹13.48</td><td class="num neg">−₹3,68,029</td><td class="num pos">+₹2,63,484</td>
   </tr>
   <tr>
     <td>Step 2a: <em>Conservative</em> — Keep BLR (4) + MUM (3); pause GUR &amp; HYD</td>
-    <td class="num">7</td><td class="num">₹25.00</td><td class="num">17,792*</td>
-    <td class="num pos">+₹11.15</td><td class="num pos">+₹1,98,344</td><td class="num pos">+₹8,29,857</td>
+    <td class="num">7</td><td class="num">₹25.00</td><td class="num">17,773*</td>
+    <td class="num pos">+₹11.15</td><td class="num pos">+₹1,98,144</td><td class="num pos">+₹8,29,657</td>
   </tr>
   <tr>
     <td>Step 2b: <em>Consolidate</em> — BLR (4), MUM (3), GUR (2), HYD (2)</td>
-    <td class="num">11</td><td class="num">₹25.00</td><td class="num">27,300*</td>
-    <td class="num pos">+₹10.12</td><td class="num pos">+₹2,76,371</td><td class="num pos">+₹9,07,884</td>
+    <td class="num">11</td><td class="num">₹25.00</td><td class="num">27,309*</td>
+    <td class="num pos">+₹10.11</td><td class="num pos">+₹2,75,971</td><td class="num pos">+₹9,07,484</td>
   </tr>
 </table>
 <p style="font-size:7.6pt; color:#475569; margin-top:-6px;">*<strong>ASSUMPTION:</strong> Steady-state volume equals the control-group order rate scaled to 42,000 users (~3,413/wk, reflecting W16 convergence). Step 2b assumes each consolidated store captures its city’s existing night demand without breaching SLA.</p>

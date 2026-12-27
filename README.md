@@ -17,7 +17,7 @@ An end-to-end data analytics case study settling the debate over **Zippto's midn
 | Deliverable | Path / Link |
 |---|---|
 | **Final PDF Report** (1-Page CFO Memo + M1–M7 + Bonus) | [`Report/Zippto_Night_Owl_Report.pdf`](Report/Zippto_Night_Owl_Report.pdf) |
-| **Interactive Streamlit Dashboard** (M5 + Ask-the-Data Chat) | [`app.py`](app.py) — *Deploy free in 1 click on [share.streamlit.io](https://share.streamlit.io) pointing to this repo's `app.py`!* |
+| **Live Interactive Dashboard** (M5 + Ask-the-Data Chat) | **https://ziptto-night-owl-bussiness-analysis-esdkpwmdcwwmonmuotfpvz.streamlit.app/** (`app.py`) |
 | **Power BI Dashboard** (Connected to SQL Server / SSMS) | [`Dashboard/Ziptto dashboard analysis.pbix`](Dashboard/Ziptto%20dashboard%20analysis.pbix) |
 | **T-SQL Queries** (SQL Server `ZipptoDB`, Q1–Q12 + Novelty) | [`QueriesFolder/Zippto_Queries.sql`](QueriesFolder/Zippto_Queries.sql) |
 | **Jupyter Notebook** (ETL, Cleaning, Assertions & SSMS Load) | [`Untitled.ipynb`](Untitled.ipynb) |
