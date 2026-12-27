@@ -25,12 +25,12 @@ st.markdown(
         border-radius: 10px;
         padding: 10px 12px;
       }
-      div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] > div {
+      [data-testid="stMetricValue"], [data-testid="stMetricValue"] > div {
         font-size: 1.25rem !important;
         font-weight: 700 !important;
         color: #0F172A !important;
       }
-      div[data-testid="stMetricLabel"], div[data-testid="stMetricLabel"] p, div[data-testid="stMetricLabel"] label {
+      [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p, [data-testid="stMetricLabel"] div {
         font-size: 0.78rem !important;
         color: #334155 !important;
         font-weight: 700 !important;
@@ -341,8 +341,8 @@ with t3:
     fig_nov = go.Figure()
     fig_nov.add_trace(go.Scatter(x=wdf["Week"], y=wdf["CI High"], mode="lines", line=dict(width=0), showlegend=False))
     fig_nov.add_trace(go.Scatter(x=wdf["Week"], y=wdf["CI Low"], mode="lines", line=dict(width=0), fill="tonexty", fillcolor="rgba(37,99,235,0.18)", name="95% CI"))
-    fig_nov.add_trace(go.Scatter(x=wdf["Week"], y=wdf["Lift %"], mode="lines+markers+text", text=[f"{x:+.1f}%" for x in wdf["Lift %"]], textposition="top center", line=dict(color="#2563EB", width=3), name="Observed % Lift"))
-    fig_nov.add_hline(y=0, line_dash="dash", line_color="#DC2626", annotation_text="0% Lift")
+    fig_nov.add_trace(go.Scatter(x=wdf["Week"], y=wdf["Lift %"], mode="lines+markers+text", text=[("0.0%" if abs(x) < 0.05 else f"{x:+.1f}%") for x in wdf["Lift %"]], textposition="top center", line=dict(color="#2563EB", width=3), name="Observed % Lift"))
+    fig_nov.add_hline(y=0, line_dash="dash", line_color="#DC2626", annotation_text="0% Lift", annotation_position="bottom left")
     fig_nov.update_layout(height=390, yaxis_title="Night Orders/User Lift (%)", margin=dict(t=20, b=10))
     st.plotly_chart(fig_nov, use_container_width=True)
 
